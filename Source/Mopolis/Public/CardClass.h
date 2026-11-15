@@ -47,6 +47,9 @@ struct MOPOLIS_API FDeck
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TArray<int32> CardFreqArray;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int32 NumCards;
 };
 
 USTRUCT(BlueprintType)

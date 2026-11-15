@@ -17,27 +17,46 @@ class UButton;
 class UEditableText;
 class UTextBlock;
 class UCardButtonClass;
+class UOverlay;
 
 UCLASS()
 class MOPOLIS_API UDeckBuilderClass : public UUserWidget
 {
 	GENERATED_BODY()
 public:
-	// Call this at runtime to populate the leader grid
+	// Called at runtime to populate the champion grid
 	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
-	void PopulateLeaderGrid(const int32 NumColumns);
+	void PopulateChampionGrid(const int32 NumColumns);
 	
-	// Call this at runtime to populate the leader grid
+	// Called after champion is picked to update deck builder widget 
 	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
-	void UpdatePostLeaderWidget();
+	void UpdatePostChampionWidget();
 
-	// Sets the leader index for the deck
-	UFUNCTION(BlueprintCallable)
-	void SetLeaderIndex(const int32 InLeaderIndex);
+	// Sets the champion index for the deck
+	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
+	void SetChampionIndex(const int32 InChampionIndex);
 	
-	// Call this after leader is picked to populate the card grid
+	// Called after post champion update to populate the card grid
 	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
 	void PopulateCardGrid(const int32 NumColumns);
+	
+	// Called when current champion is being replaced
+	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
+	void EditChampion();
+	
+	// Called when replacement champion would erase current deck build
+	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
+	void DisplayWarning();
+	
+	// bool for if the champion is being edited
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "UI|Grid")
+	bool bAreEditing;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "UI|Grid")
+	FCardData Champion;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "UI|Grid")
+	FCardData ChampionBack;
 
 protected:
 	// Name must match the GridPanel in your Widget Blueprint designer
@@ -57,21 +76,22 @@ protected:
 	TObjectPtr<UTextBlock> BuilderAdvice;
 	
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UTextBlock> LeaderDetails;
+	TObjectPtr<UTextBlock> ChampionDetails;
+	
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UButton> EditButton;
+	
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget), Category = "UI|Grid")
+	TObjectPtr<UOverlay> WarningBox;
 
-	// Assign your child item Widget Blueprint (e.g., WBP_GridSlot) in the Details panel
+	// Assigned child item in Widget Blueprint (WBP_GridSlot) in the Details panel
 	UPROPERTY(EditDefaultsOnly, Category = "UI|Grid")
 	TSubclassOf<UCardButtonClass> CardButton;
 	
+private:
 	UPROPERTY(EditDefaultsOnly, Category = "UI|Grid")
-	int32 LeaderIndex;
+	int32 ChampionIndex;
 	
-	UPROPERTY(EditDefaultsOnly, Category = "UI|Grid")
-	FCardData Leader;
-	
-	UPROPERTY(EditDefaultsOnly, Category = "UI|Grid")
-	FCardData LeaderBack;
-	
-	UPROPERTY(EditDefaultsOnly, Category = "UI|Grid")
-	int32 CardCount;
+	UPROPERTY(EditDefaultsOnly, Category = "Player Data")
+	FDeck CurDeck;
 };

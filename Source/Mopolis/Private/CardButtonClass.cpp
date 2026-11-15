@@ -20,13 +20,25 @@ void UCardButtonClass::OnCardButtonClick()
 {
 	const UMopolisGameInstance* GameInstance = Cast<UMopolisGameInstance>(GetGameInstance());
 	
-	bool bIsLeader = GameInstance->GlobalCardList.Cards[CurCardID].Class.Equals("Leader");
+	const TArray<FCardData>& Cards = GameInstance->GlobalCardList.Cards;
+	
+	bool bIsChampion = Cards[CurCardID].Class.Equals(Cards[0].Class);
 	
 	if (UDeckBuilderClass* DeckBuilder = GetTypedOuter<UDeckBuilderClass>())
 	{
-		if (bIsLeader)
+		
+		if (bIsChampion)
 		{
-			DeckBuilder->SetLeaderIndex(CurCardID);
+			// if editing champion and a different color champion is selected, display warning
+			if (DeckBuilder->bAreEditing && !(Cards[CurCardID].Aspect.Equals(DeckBuilder->Champion.Aspect) 
+				&& Cards[CurCardID + 1].Aspect.Equals(DeckBuilder->ChampionBack.Aspect)))
+			{
+				DeckBuilder->DisplayWarning();
+			}
+			else
+			{
+				DeckBuilder->SetChampionIndex(CurCardID);
+			}
 		}
 	}
 	
