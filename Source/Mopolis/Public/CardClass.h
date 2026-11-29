@@ -50,6 +50,9 @@ struct MOPOLIS_API FDeck
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int32 NumCards;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int32 CardLimit = 4;
 };
 
 USTRUCT(BlueprintType)

@@ -8,6 +8,13 @@
 #include "Components/TextBlock.h"
 #include "Components/Overlay.h"
 
+void UDeckBuilderClass::InitializeDeck()
+{
+	const UMopolisGameInstance* GameInstance = Cast<UMopolisGameInstance>(GetGameInstance());
+	CurDeck.NumCards = 0;
+	CurDeck.CardFreqArray.Init(0, GameInstance->GlobalCardList.Cards.Num());
+}
+
 void UDeckBuilderClass::PopulateChampionGrid(const int32 NumColumns)
 {
 	if (SaveButton)
@@ -97,7 +104,7 @@ void UDeckBuilderClass::UpdatePostChampionWidget()
 	
 	if (DeckNumCount)
 	{
-		DeckNumCount->SetText(FText::FromString(FString::Printf(TEXT("%d/60"), CurDeck.NumCards)));
+		DeckNumCount->SetText(FText::FromString(FString::Printf(TEXT("%d/%d"), CurDeck.NumCards, MaxCards)));
 	}
 	
 	if (BuilderAdvice)
@@ -212,4 +219,37 @@ void UDeckBuilderClass::DisplayWarning()
 		WarningBox->SetVisibility(ESlateVisibility::Visible);
 	}
 	
+}
+
+void UDeckBuilderClass::UpdateCurrentDeck(int32 CardID, bool bAreAdding)
+{
+	if (bAreAdding)
+	{
+		CurDeck.CardFreqArray[CardID]++;
+		CurDeck.NumCards++;
+	}
+	else
+	{
+		CurDeck.CardFreqArray[CardID]--;
+		CurDeck.NumCards--;
+	}
+	if (DeckNumCount)
+	{
+		DeckNumCount->SetText(FText::FromString(FString::Printf(TEXT("%d/%d"), CurDeck.NumCards, MaxCards)));
+	}
+}
+
+int32 UDeckBuilderClass::GetCardFreq(int32 CardID)
+{
+	return CurDeck.CardFreqArray[CardID];
+}
+
+int32 UDeckBuilderClass::GetMaxCardNum()
+{
+	return CurDeck.CardLimit;
+}
+
+bool UDeckBuilderClass::DeckSpaceAvailable()
+{
+	return CurDeck.NumCards < MaxCards;
 }

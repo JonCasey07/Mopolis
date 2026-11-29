@@ -24,6 +24,10 @@ class MOPOLIS_API UDeckBuilderClass : public UUserWidget
 {
 	GENERATED_BODY()
 public:
+	// Called at runtime to initialize deck
+	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
+	void InitializeDeck();
+	
 	// Called at runtime to populate the champion grid
 	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
 	void PopulateChampionGrid(const int32 NumColumns);
@@ -47,6 +51,22 @@ public:
 	// Called when replacement champion would erase current deck build
 	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
 	void DisplayWarning();
+	
+	// Updates CurDeck with a given Card ID
+	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
+	void UpdateCurrentDeck(int32 CardID, bool bAreAdding);
+	
+	// Gets card frequency of a certain Card ID
+	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
+	int32 GetCardFreq(int32 CardID);
+	
+	// Gets maximum number of cards you can have in this deck
+	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
+	int32 GetMaxCardNum();
+	
+	// Returns true if not at max card limit
+	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
+	bool DeckSpaceAvailable();
 	
 	// bool for if the champion is being edited
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "UI|Grid")
@@ -94,4 +114,7 @@ private:
 	
 	UPROPERTY(EditDefaultsOnly, Category = "Player Data")
 	FDeck CurDeck;
+	
+	UPROPERTY(EditDefaultsOnly, Category = "Player Data")
+	int32 MaxCards = 60;
 };

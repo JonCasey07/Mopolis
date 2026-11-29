@@ -5,6 +5,7 @@
 #include "Components/TextBlock.h"
 #include "DeckBuilderClass.h"
 #include "MopolisGameInstance.h"
+#include "Components/Overlay.h"
 
 void UCardButtonClass::SetCardData(const FCardData& Card)
 {
@@ -13,6 +14,11 @@ void UCardButtonClass::SetCardData(const FCardData& Card)
 	if (CardIDText)
 	{
 		CardIDText->SetText(FText::AsNumber(Card.ID));
+	}
+	
+	if (NumCardOverlay)
+	{
+		NumCardOverlay->SetVisibility(ESlateVisibility::Collapsed);
 	}
 }
 
@@ -26,7 +32,6 @@ void UCardButtonClass::OnCardButtonClick()
 	
 	if (UDeckBuilderClass* DeckBuilder = GetTypedOuter<UDeckBuilderClass>())
 	{
-		
 		if (bIsChampion)
 		{
 			// if editing champion and a different color champion is selected, display warning
@@ -40,8 +45,49 @@ void UCardButtonClass::OnCardButtonClick()
 				DeckBuilder->SetChampionIndex(CurCardID);
 			}
 		}
+		else
+		{
+			if (DeckBuilder->GetCardFreq((CurCardID)) < DeckBuilder->GetMaxCardNum() && DeckBuilder->DeckSpaceAvailable())
+			{
+				DeckBuilder->UpdateCurrentDeck(CurCardID, true);
+				if (NumCardOverlay->GetVisibility() != ESlateVisibility::SelfHitTestInvisible)
+				{
+					NumCardOverlay->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+				}
+				if (NumeratorText)
+				{
+					NumeratorText->SetText(FText::AsNumber(DeckBuilder->GetCardFreq(CurCardID)));
+				}
+				if (DenominatorText)
+				{
+					DenominatorText->SetText(FText::AsNumber(DeckBuilder->GetMaxCardNum()));
+				}
+			}
+		}
 	}
-	
+}
+
+void UCardButtonClass::OnRemoveButtonClick()
+{
+	if (UDeckBuilderClass* DeckBuilder = GetTypedOuter<UDeckBuilderClass>())
+	{
+		DeckBuilder->UpdateCurrentDeck(CurCardID, false);
+		if (NumeratorText)
+		{
+			NumeratorText->SetText(FText::AsNumber(DeckBuilder->GetCardFreq(CurCardID)));
+		}
+		if (DenominatorText)
+		{
+			DenominatorText->SetText(FText::AsNumber(DeckBuilder->GetMaxCardNum()));
+		}
+		if (DeckBuilder->GetCardFreq(CurCardID) == 0)
+		{
+			if (NumCardOverlay)
+			{
+				NumCardOverlay->SetVisibility(ESlateVisibility::Collapsed);
+			}
+		}
+	}
 }
 
 

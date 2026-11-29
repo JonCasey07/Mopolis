@@ -8,6 +8,7 @@
 #include "CardButtonClass.generated.h"
 
 class UTextBlock;
+class UOverlay;
 
 /**
  * 
@@ -22,11 +23,23 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	void OnCardButtonClick();
+	
+	UFUNCTION(BlueprintCallable)
+	void OnRemoveButtonClick();
 
 protected:
 	// Name must match the Text widget in WBP_CardButton.
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UTextBlock> CardIDText;
+	
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UOverlay> NumCardOverlay;
+	
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UTextBlock> NumeratorText;
+	
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UTextBlock> DenominatorText;
 	
 private:
 	int32 CurCardID;
