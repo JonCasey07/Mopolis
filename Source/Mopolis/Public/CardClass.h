@@ -43,10 +43,16 @@ struct MOPOLIS_API FDeck
 	GENERATED_BODY()
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int32 ID;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	FString Name;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TArray<int32> CardFreqArray;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int32 ChampionID;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int32 NumCards;

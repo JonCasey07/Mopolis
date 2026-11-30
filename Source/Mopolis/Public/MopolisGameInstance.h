@@ -22,6 +22,12 @@ class MOPOLIS_API UMopolisGameInstance : public UGameInstance
 	
 	void InitializeCardList (FCardList& OutCardList) const;
 	
+	UFUNCTION(BlueprintCallable)
+	void SaveData();
+	
+	UFUNCTION(BlueprintCallable)
+	void LoadData();
+	
 	// Persistent global data 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Card Data")
 	FCardList GlobalCardList;

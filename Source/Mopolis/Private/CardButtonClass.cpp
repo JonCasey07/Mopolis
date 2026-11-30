@@ -16,9 +16,28 @@ void UCardButtonClass::SetCardData(const FCardData& Card)
 		CardIDText->SetText(FText::AsNumber(Card.ID));
 	}
 	
-	if (NumCardOverlay)
+	UDeckBuilderClass* DeckBuilder = GetTypedOuter<UDeckBuilderClass>();
+	if (NumCardOverlay && DeckBuilder)
 	{
-		NumCardOverlay->SetVisibility(ESlateVisibility::Collapsed);
+		if (DeckBuilder->GetCardFreq(CurCardID) == 0)
+		{
+			NumCardOverlay->SetVisibility(ESlateVisibility::Collapsed);
+		}
+		else
+		{
+			if (NumCardOverlay->GetVisibility() != ESlateVisibility::SelfHitTestInvisible)
+			{
+				NumCardOverlay->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
+			}
+			if (NumeratorText)
+			{
+				NumeratorText->SetText(FText::AsNumber(DeckBuilder->GetCardFreq(CurCardID)));
+			}
+			if (DenominatorText)
+			{
+				DenominatorText->SetText(FText::AsNumber(DeckBuilder->GetMaxCardNum()));
+			}
+		}
 	}
 }
 
@@ -35,7 +54,7 @@ void UCardButtonClass::OnCardButtonClick()
 		if (bIsChampion)
 		{
 			// if editing champion and a different color champion is selected, display warning
-			if (DeckBuilder->bAreEditing && !(Cards[CurCardID].Aspect.Equals(DeckBuilder->Champion.Aspect) 
+			if (DeckBuilder->bAreEditingChampion && !(Cards[CurCardID].Aspect.Equals(DeckBuilder->Champion.Aspect) 
 				&& Cards[CurCardID + 1].Aspect.Equals(DeckBuilder->ChampionBack.Aspect)))
 			{
 				DeckBuilder->DisplayWarning();

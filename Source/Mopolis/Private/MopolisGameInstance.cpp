@@ -2,6 +2,8 @@
 
 
 #include "MopolisGameInstance.h"
+#include "Kismet/GameplayStatics.h"
+#include "MopolisSaveGame.h"
 
 void UMopolisGameInstance::Init()
 {
@@ -9,6 +11,7 @@ void UMopolisGameInstance::Init()
 	
 	// initializes GlobalCardList declared in header file
 	InitializeCardList(GlobalCardList);
+	LoadData();
 	
 }
 
@@ -36,3 +39,24 @@ void UMopolisGameInstance::InitializeCardList (FCardList& OutCardList) const
 	
 }
 
+void UMopolisGameInstance::SaveData()
+{
+	UMopolisSaveGame* SaveInst = Cast<UMopolisSaveGame>(UGameplayStatics::CreateSaveGameObject(UMopolisSaveGame::StaticClass()));
+	if (SaveInst)
+	{
+		SaveInst->SavedDeckList = GlobalDeckList;
+		UGameplayStatics::SaveGameToSlot(SaveInst, TEXT("SaveSlot1"), 0);
+	}
+}
+
+void UMopolisGameInstance::LoadData()
+{
+	if (UGameplayStatics::DoesSaveGameExist(TEXT("SaveSlot1"), 0))
+	{
+		UMopolisSaveGame* LoadedInst = Cast<UMopolisSaveGame>(UGameplayStatics::LoadGameFromSlot(TEXT("SaveSlot1"), 0));
+		if (LoadedInst)
+		{
+			GlobalDeckList = LoadedInst->SavedDeckList;
+		}
+	}
+}

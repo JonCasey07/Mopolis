@@ -56,6 +56,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
 	void UpdateCurrentDeck(int32 CardID, bool bAreAdding);
 	
+	// Updates current deck name when DeckName text is edited
+	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
+	void UpdateDeckName(FString DeckName);
+	
 	// Gets card frequency of a certain Card ID
 	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
 	int32 GetCardFreq(int32 CardID);
@@ -68,9 +72,25 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
 	bool DeckSpaceAvailable();
 	
+	// Saves the current working deck to Global variable and to disk
+	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
+	void SaveDeck();
+	
+	// Sets the Deck ID for when editing a deck
+	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
+	void SetDeckID(int32 DeckID);
+	
+	// Disables bAreEditing
+	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
+	void DisableEditingBool();
+	
 	// bool for if the champion is being edited
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "UI|Grid")
-	bool bAreEditing;
+	bool bAreEditingChampion;
+	
+	// bool for if the deck is being edited
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "UI|Grid")
+	bool bAreEditingDeck;
 	
 	UPROPERTY(EditDefaultsOnly, Category = "UI|Grid")
 	FCardData Champion;
@@ -87,9 +107,6 @@ protected:
 	TObjectPtr<UButton> SaveButton;
 	
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<UEditableText> DeckName;
-	
-	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UTextBlock> DeckNumCount;
 	
 	UPROPERTY(meta = (BindWidget))
@@ -100,6 +117,9 @@ protected:
 	
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UButton> EditButton;
+	
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UEditableText> DeckNameInput;
 	
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget), Category = "UI|Grid")
 	TObjectPtr<UOverlay> WarningBox;
