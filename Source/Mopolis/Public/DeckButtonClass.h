@@ -25,6 +25,9 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	void OnDeckButtonClick();
+	
+	UFUNCTION(BlueprintCallable)
+	void OnDeleteButtonClick();
 
 protected:
 	// Name must match the Text widget in WBP_CardButton.
@@ -35,7 +38,7 @@ protected:
 	TObjectPtr<UTextBlock> DeckName;
 
 private:
-	int32 DeckID;
+	int32 CurDeckID;
 
 	UPROPERTY(Transient)
 	TObjectPtr<UDeckBuilderClass> DeckBuilder;

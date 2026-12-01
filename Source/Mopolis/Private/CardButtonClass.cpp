@@ -57,7 +57,7 @@ void UCardButtonClass::OnCardButtonClick()
 			if (DeckBuilder->bAreEditingChampion && !(Cards[CurCardID].Aspect.Equals(DeckBuilder->Champion.Aspect) 
 				&& Cards[CurCardID + 1].Aspect.Equals(DeckBuilder->ChampionBack.Aspect)))
 			{
-				DeckBuilder->DisplayWarning();
+				DeckBuilder->DisplayWarning(CurCardID);
 			}
 			else
 			{

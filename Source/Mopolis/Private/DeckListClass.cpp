@@ -4,8 +4,10 @@
 #include "DeckListClass.h"
 #include "MopolisGameInstance.h"
 #include "DeckButtonClass.h"
-#include "DeckBuilderClass.h"
 #include "Components/UniformGridPanel.h"
+#include "Components/TextBlock.h"
+#include "Components/Button.h"
+#include "Blueprint/WidgetTree.h"
 
 void UDeckListClass::AssignDeckBuilder(UDeckBuilderClass* InDeckBuilder)
 {
@@ -33,7 +35,11 @@ void UDeckListClass::PopulateDeckList()
 	}
 	
 	DeckGrid->ClearChildren();
-
+	if (ClearDecksButton)
+	{
+		ClearDecksButton->SetIsEnabled(true);
+	}
+	
 	const TArray<FDeck>& Decks = GameInstance->GlobalDeckList.Decks;
 
 	int32 CurRow = 0;
@@ -49,4 +55,27 @@ void UDeckListClass::PopulateDeckList()
 		CurRow++;
 	}
 	
+	if (Decks.IsEmpty())
+	{
+		if (ClearDecksButton)
+		{
+			ClearDecksButton->SetIsEnabled(false);
+		}
+		if (UTextBlock* NoDecksText = WidgetTree->ConstructWidget<UTextBlock>(UTextBlock::StaticClass()))
+		{
+			NoDecksText->SetFontSize(48);
+			NoDecksText->SetText(FText::FromString(TEXT("Add a deck to get started!!")));
+			DeckGrid->AddChildToUniformGrid(NoDecksText, 0, 0);
+		}
+	}
+}
+
+void UDeckListClass::ClearAllDecks()
+{
+	if (UMopolisGameInstance* GameInstance = Cast<UMopolisGameInstance>(GetGameInstance()))
+	{
+		GameInstance->GlobalDeckList.Decks.Empty();
+		GameInstance->SaveData();
+	}
+	PopulateDeckList();
 }

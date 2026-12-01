@@ -40,6 +40,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
 	void SetChampionIndex(const int32 InChampionIndex);
 	
+	// Initalizes the Champion and ChampionBack variables with ChampionIndex
+	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
+	void SetChampion();
+	
 	// Called after post champion update to populate the card grid
 	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
 	void PopulateCardGrid(const int32 NumColumns);
@@ -50,7 +54,11 @@ public:
 	
 	// Called when replacement champion would erase current deck build
 	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
-	void DisplayWarning();
+	void DisplayWarning(int32 CardIndex);
+	
+	// Sets edited champion and clears the current working deck
+	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
+	void SetNewChampion();
 	
 	// Updates CurDeck with a given Card ID
 	UFUNCTION(BlueprintCallable, Category = "UI|Grid")
@@ -131,6 +139,10 @@ protected:
 private:
 	UPROPERTY(EditDefaultsOnly, Category = "UI|Grid")
 	int32 ChampionIndex;
+	
+	// stores temporary champion index to possibly use if user goes through with champion edit
+	UPROPERTY(EditDefaultsOnly, Category = "UI|Grid")
+	int32 TempChampionIndex;
 	
 	UPROPERTY(EditDefaultsOnly, Category = "Player Data")
 	FDeck CurDeck;

@@ -4,16 +4,17 @@
 #include "DeckButtonClass.h"
 #include "Components/TextBlock.h"
 #include "DeckBuilderClass.h"
+#include "DeckListClass.h"
 #include "Kismet/GameplayStatics.h"
 #include "GameFramework/GameModeBase.h"
 
 void UDeckButtonClass::SetDeckData(const FDeck& Deck)
 {
-	DeckID = Deck.ID;
+	CurDeckID = Deck.ID;
 	
 	if (DeckIDText)
 	{
-		DeckIDText->SetText(FText::AsNumber(DeckID));
+		DeckIDText->SetText(FText::AsNumber(CurDeckID));
 	}
 	
 	if (DeckName)
@@ -35,7 +36,7 @@ void UDeckButtonClass::OnDeckButtonClick()
 		return;
 	}
 
-	DeckBuilder->SetDeckID(DeckID);
+	DeckBuilder->SetDeckID(CurDeckID);
 	DeckBuilder->bAreEditingDeck = true;
 
 	if (AGameModeBase* GameMode = UGameplayStatics::GetGameMode(this))
@@ -44,5 +45,24 @@ void UDeckButtonClass::OnDeckButtonClick()
 		{
 			GameMode->ProcessEvent(Func, nullptr);
 		}
+	}
+}
+
+void UDeckButtonClass::OnDeleteButtonClick()
+{
+	UMopolisGameInstance* GameInstance = Cast<UMopolisGameInstance>(GetGameInstance());
+	if (GameInstance)
+	{
+		GameInstance->GlobalDeckList.Decks.RemoveAt(CurDeckID, EAllowShrinking::Yes);
+		for (int32 i = CurDeckID; i < GameInstance->GlobalDeckList.Decks.Num(); i++)
+		{
+			GameInstance->GlobalDeckList.Decks[i].ID = i;
+		}
+		
+	}
+	
+	if (UDeckListClass* DeckList = GetTypedOuter<UDeckListClass>())
+	{
+		DeckList->PopulateDeckList();
 	}
 }

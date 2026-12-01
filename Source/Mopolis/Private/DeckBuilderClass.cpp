@@ -41,7 +41,7 @@ void UDeckBuilderClass::InitializeDeck()
 
 void UDeckBuilderClass::PopulateChampionGrid(const int32 NumColumns)
 {
-	if (SaveButton)
+	if (SaveButton && DeckNameInput)
 	{
 		SaveButton->SetIsEnabled(false);
 	}
@@ -119,28 +119,27 @@ void UDeckBuilderClass::SetChampionIndex(const int32 InChampionIndex)
 	UpdatePostChampionWidget();
 }
 
+void UDeckBuilderClass::SetChampion()
+{
+	if (const UMopolisGameInstance* GameInstance = Cast<UMopolisGameInstance>(GetGameInstance()))
+	{
+		Champion = GameInstance->GlobalCardList.Cards[ChampionIndex];
+		ChampionBack = GameInstance->GlobalCardList.Cards[ChampionIndex + 1];
+	}
+}
+
 void UDeckBuilderClass::UpdatePostChampionWidget()
 {
 	if (EditButton)
 	{
 		EditButton->SetIsEnabled(true);
 	}
-	
-	const UMopolisGameInstance* GameInstance =
-		Cast<UMopolisGameInstance>(GetGameInstance());
-
-	if (!GameInstance)
+	if (SaveButton && !DeckNameInput->GetText().IsEmpty())
 	{
-		return;
+		SaveButton->SetIsEnabled(true);
 	}
-
-	Champion = GameInstance->GlobalCardList.Cards[ChampionIndex];
-	ChampionBack = GameInstance->GlobalCardList.Cards[ChampionIndex + 1];
 	
-	if (CurDeck.NumCards == 0)
-	{
-		CurDeck.NumCards = 1;
-	}
+	SetChampion();
 	
 	if (DeckNumCount)
 	{
@@ -173,7 +172,7 @@ void UDeckBuilderClass::UpdatePostChampionWidget()
 void UDeckBuilderClass::UpdateDeckName(FString DeckName)
 {
 	CurDeck.Name = DeckName;
-	if (SaveButton && !SaveButton->GetIsEnabled())
+	if (SaveButton && !SaveButton->GetIsEnabled() && CurDeck.NumCards > 0)
 	{
 		SaveButton->SetIsEnabled(true);
 	}
@@ -260,13 +259,24 @@ void UDeckBuilderClass::EditChampion()
 	PopulateChampionGrid(6);
 }
 
-void UDeckBuilderClass::DisplayWarning()
+void UDeckBuilderClass::DisplayWarning(int32 CardIndex)
 {
 	if (WarningBox)
 	{
 		WarningBox->SetVisibility(ESlateVisibility::Visible);
 	}
+	TempChampionIndex = CardIndex;
+}
+
+void UDeckBuilderClass::SetNewChampion()
+{
+	const int32 TotalCards = CurDeck.CardFreqArray.Num();
+	ChampionIndex = TempChampionIndex;
+	bAreEditingChampion = false;
+	CurDeck.NumCards = 1;
+	CurDeck.CardFreqArray.Init(0, TotalCards);
 	
+	UpdatePostChampionWidget();
 }
 
 void UDeckBuilderClass::UpdateCurrentDeck(int32 CardID, bool bAreAdding)
