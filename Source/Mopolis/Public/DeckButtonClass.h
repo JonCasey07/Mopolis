@@ -28,6 +28,9 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	void OnDeleteButtonClick();
+	
+	UFUNCTION(BlueprintCallable)
+	void OnSaveButtonClick();
 
 protected:
 	// Name must match the Text widget in WBP_CardButton.

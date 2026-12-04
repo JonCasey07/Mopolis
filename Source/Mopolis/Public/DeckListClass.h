@@ -36,6 +36,14 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void ClearAllDecks();
 	
+	// Clears save decks from Global Variable
+	UFUNCTION(BlueprintCallable)
+	void SaveAllDecks();
+	
+	// Loads deck(s) from Json string
+	UFUNCTION(BlueprintCallable)
+	void LoadDeckList();
+	
 protected:
 	
 	UPROPERTY(meta = (BindWidget))
@@ -43,6 +51,9 @@ protected:
 	
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UButton> ClearDecksButton;
+	
+	UPROPERTY(meta = (BindWidget))
+	TObjectPtr<UButton> SaveDecksButton;
 	
 	UPROPERTY(EditDefaultsOnly, Category = "UI|Grid")
 	TSubclassOf<UDeckButtonClass> DeckButton;

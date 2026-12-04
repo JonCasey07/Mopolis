@@ -3,7 +3,6 @@
 
 #include "DeckBuilderClass.h"
 #include "CardButtonClass.h"
-#include "IContentBrowserSingleton.h"
 #include "Components/Button.h"
 #include "Components/TextBlock.h"
 #include "Components/Overlay.h"

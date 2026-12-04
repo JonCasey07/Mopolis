@@ -73,5 +73,10 @@ struct MOPOLIS_API FDeckList
 class MOPOLIS_API FCardClass
 {
 public:
-	static bool LoadFromJson(const FString& JsonString, FCardList& OutCardList);
+	static bool LoadCardListFromJson(const FString& JsonString, FCardList& OutCardList);
+	
+	static bool SaveDeckListToJson(const FDeckList& DeckList, FString& OutJsonString);
+	
+	static bool LoadDeckListFromJson(const FString& JsonString, FDeckList& OutDeckList);
+
 };

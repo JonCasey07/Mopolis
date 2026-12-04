@@ -21,7 +21,7 @@ void UMopolisGameInstance::InitializeCardList (FCardList& OutCardList) const
 	FString CardsJson;
 	const bool bReadFile = FFileHelper::LoadFileToString(CardsJson, *CardsJsonPath);
 
-	const bool bLoaded = bReadFile && FCardClass::LoadFromJson(CardsJson, OutCardList);
+	const bool bLoaded = bReadFile && FCardClass::LoadCardListFromJson(CardsJson, OutCardList);
 	const bool bValidResult =
 		bLoaded &&
 		OutCardList.Cards.Num() > 0 &&
